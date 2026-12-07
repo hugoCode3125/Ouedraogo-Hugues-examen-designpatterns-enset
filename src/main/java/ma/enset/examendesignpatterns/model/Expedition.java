@@ -94,9 +94,11 @@ public class Expedition {
 
 
     public void sAbonner(ObservateurExpedition observateur) {
-        observateurs.addIfAbsent(
-                java.util.Objects.requireNonNull(observateur)
-        );
+        if (!observateurs.contains(observateur)) {
+            observateurs.add(
+                    java.util.Objects.requireNonNull(observateur)
+            );
+        }
     }
 
     public void seDesabonner(ObservateurExpedition observateur) {
