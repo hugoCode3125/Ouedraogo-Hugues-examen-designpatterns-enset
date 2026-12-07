@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ma.enset.examendesignpatterns.ui.controller.JournalController"
+      spacing="15">
+
+    <Label text="Journalisation et sécurité"
+           styleClass="header-title"/>
+
+    <TitledPane text="Utilisateur courant" expanded="true">
+
+        <HBox spacing="15" alignment="CENTER_LEFT">
+
+            <Label text="Rôle utilisateur :"/>
+
+            <ComboBox fx:id="roleCombo"
+                      prefWidth="180"/>
+
+            <Button text="Changer de rôle"
+                    onAction="#changerRole"
+                    styleClass="primary-button"/>
+
+        </HBox>
+
+    </TitledPane>
+
+    <TitledPane text="Test de sécurité" expanded="true">
+
+        <VBox spacing="10">
+
+            <Label text="Tester une opération réservée à AGENT."/>
+
+            <Button text="Tester l'accès à l'expédition"
+                    onAction="#testerAcces"
+                    styleClass="primary-button"/>
+
+            <Label fx:id="securityMessage"/>
+
+        </VBox>
+
+    </TitledPane>
+
+    <Label text="Historique des opérations"
+           styleClass="section-title"/>
+
+    <TableView fx:id="journalTable" VBox.vgrow="ALWAYS">
+
+        <columns>
+
+            <TableColumn fx:id="colDate"
+                         text="Date"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="colOperation"
+                         text="Opération"
+                         prefWidth="220"/>
+
+            <TableColumn fx:id="colUtilisateur"
+                         text="Utilisateur"
+                         prefWidth="150"/>
+
+            <TableColumn fx:id="colResultat"
+                         text="Résultat"
+                         prefWidth="150"/>
+
+        </columns>
+
+    </TableView>
+
+</VBox>

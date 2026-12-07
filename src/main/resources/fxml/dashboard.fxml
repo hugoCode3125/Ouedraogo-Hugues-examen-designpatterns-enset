@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ma.enset.examendesignpatterns.ui.controller.DashboardController"
+      spacing="20">
+
+    <Label text="Tableau de bord"
+           styleClass="header-title"/>
+
+    <HBox spacing="15">
+
+        <VBox styleClass="stat-card">
+            <Label text="Total expéditions"/>
+            <Label fx:id="totalExpeditions"
+                   text="0"
+                   styleClass="stat-value"/>
+        </VBox>
+
+        <VBox styleClass="stat-card">
+            <Label text="En transit"/>
+            <Label fx:id="enTransit"
+                   text="0"
+                   styleClass="stat-value"/>
+        </VBox>
+
+        <VBox styleClass="stat-card">
+            <Label text="Livrées"/>
+            <Label fx:id="livrees"
+                   text="0"
+                   styleClass="stat-value"/>
+        </VBox>
+
+    </HBox>
+
+    <Label text="Dernières expéditions"
+           styleClass="section-title"/>
+
+    <TableView fx:id="tableExpeditions"
+               VBox.vgrow="ALWAYS">
+
+        <columns>
+            <TableColumn fx:id="colReference"
+                         text="Référence"
+                         prefWidth="150"/>
+
+            <TableColumn fx:id="colDepart"
+                         text="Départ"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="colArrivee"
+                         text="Arrivée"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="colEtat"
+                         text="État"
+                         prefWidth="150"/>
+        </columns>
+
+    </TableView>
+
+</VBox>

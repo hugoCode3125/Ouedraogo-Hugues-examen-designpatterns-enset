@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ma.enset.examendesignpatterns.ui.controller.SuiviController"
+      spacing="15">
+
+    <Label text="Suivi des expéditions"
+           styleClass="header-title"/>
+
+    <Label text="Sélectionner une expédition :"/>
+
+    <ComboBox fx:id="expeditionCombo"
+              promptText="Choisir une expédition"
+              prefWidth="300"/>
+
+    <TitledPane text="État actuel" expanded="true">
+        <VBox spacing="10">
+
+            <Label fx:id="etatLabel"
+                   text="Aucune expédition sélectionnée"
+                   styleClass="section-title"/>
+
+            <HBox spacing="10">
+                <Button text="Expédier"
+                        onAction="#expedier"
+                        styleClass="primary-button"/>
+
+                <Button text="Confirmer livraison"
+                        onAction="#confirmerLivraison"
+                        styleClass="primary-button"/>
+            </HBox>
+
+        </VBox>
+    </TitledPane>
+
+    <Label text="Historique des événements"
+           styleClass="section-title"/>
+
+    <TableView fx:id="historiqueTable" VBox.vgrow="ALWAYS">
+        <columns>
+
+            <TableColumn fx:id="colDate"
+                         text="Date"
+                         prefWidth="180"/>
+
+            <TableColumn fx:id="colEvenement"
+                         text="Événement"
+                         prefWidth="250"/>
+
+            <TableColumn fx:id="colEtat"
+                         text="État"
+                         prefWidth="180"/>
+
+        </columns>
+    </TableView>
+
+    <Label fx:id="messageLabel"/>
+
+</VBox>

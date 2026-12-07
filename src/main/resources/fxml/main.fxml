@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ma.enset.examendesignpatterns.ui.controller.MainController"
+            stylesheets="@../css/app.css">
+
+    <!-- Menu gauche -->
+    <left>
+        <VBox prefWidth="210"
+              spacing="10"
+              styleClass="sidebar">
+
+            <Label text="GESTION EXPEDITIONS"
+                   styleClass="app-title"/>
+
+            <Separator/>
+
+            <Button text="Tableau de bord"
+                    onAction="#afficherDashboard"
+                    styleClass="menu-button"/>
+
+            <Button text="Expéditions"
+                    onAction="#afficherExpeditions"
+                    styleClass="menu-button"/>
+
+            <Button text="Tarification"
+                    onAction="#afficherTarification"
+                    styleClass="menu-button"/>
+
+            <Button text="Suivi"
+                    onAction="#afficherSuivi"
+                    styleClass="menu-button"/>
+
+            <Button text="Journal"
+                    onAction="#afficherJournal"
+                    styleClass="menu-button"/>
+
+        </VBox>
+    </left>
+
+    <!-- Contenu principal -->
+    <center>
+        <VBox spacing="15" styleClass="main-container">
+
+            <Label text="Application de gestion des expéditions"
+                   styleClass="header-title"/>
+
+            <Separator/>
+
+            <StackPane fx:id="contentArea"
+                       VBox.vgrow="ALWAYS"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

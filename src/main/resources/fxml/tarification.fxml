@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ma.enset.examendesignpatterns.ui.controller.TarificationController"
+      spacing="15">
+
+    <Label text="Calcul de la tarification"
+           styleClass="header-title"/>
+
+    <TitledPane text="Informations de calcul" expanded="true">
+        <GridPane hgap="12" vgap="12">
+
+            <Label text="Poids (kg) :" GridPane.columnIndex="0"
+                   GridPane.rowIndex="0"/>
+            <TextField fx:id="poidsField"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="0"/>
+
+            <Label text="Distance totale (km) :" GridPane.columnIndex="0"
+                   GridPane.rowIndex="1"/>
+            <TextField fx:id="distanceField"
+                       GridPane.columnIndex="1"
+                       GridPane.rowIndex="1"/>
+
+            <Label text="Politique tarifaire :" GridPane.columnIndex="0"
+                   GridPane.rowIndex="2"/>
+            <ComboBox fx:id="politiqueCombo"
+                      promptText="Choisir une politique"
+                      GridPane.columnIndex="1"
+                      GridPane.rowIndex="2"/>
+
+        </GridPane>
+    </TitledPane>
+
+    <TitledPane text="Options supplémentaires" expanded="true">
+        <VBox spacing="10">
+
+            <CheckBox fx:id="suiviCheck"
+                      text="Suivi renforcé (+3 DH)"/>
+
+            <CheckBox fx:id="manutentionCheck"
+                      text="Manutention spéciale (+7 DH)"/>
+
+        </VBox>
+    </TitledPane>
+
+    <HBox spacing="10">
+        <Button text="Calculer le tarif"
+                onAction="#calculerTarif"
+                styleClass="primary-button"/>
+
+        <Button text="Réinitialiser"
+                onAction="#reinitialiser"/>
+    </HBox>
+
+    <TitledPane text="Résultat" expanded="true">
+        <VBox spacing="10">
+            <Label text="Montant total estimé :"/>
+            <Label fx:id="resultatLabel"
+                   text="-- DH"
+                   styleClass="stat-value"/>
+            <Label fx:id="detailsLabel"/>
+        </VBox>
+    </TitledPane>
+
+    <Label fx:id="messageLabel"/>
+
+</VBox>
