@@ -92,6 +92,7 @@ public class Expedition {
         return total.setScale(2, RoundingMode.HALF_UP).doubleValue();
     }
 
+
     public void sAbonner(ObservateurExpedition observateur) {
         observateurs.addIfAbsent(
                 java.util.Objects.requireNonNull(observateur)
